@@ -59,12 +59,15 @@ function ship() {
   shipping = true;
   $("msg").textContent = "Your bag is full and on its way.";
   $("stage").classList.add("go");
-  setTimeout(() => {
-    $("pile").innerHTML = "";
-    $("fill").style.height = "0";
-    $("msg").textContent = "Delivered. Ready for the next bag?";
-    $("again").hidden = false;
-  }, reduce ? 400 : 3300);
+  setTimeout(
+    () => {
+      $("pile").innerHTML = "";
+      $("fill").style.height = "0";
+      $("msg").textContent = "Delivered. Ready for the next bag?";
+      $("again").hidden = false;
+    },
+    reduce ? 400 : 3300,
+  );
 }
 
 $("again").onclick = () => {
@@ -77,7 +80,12 @@ $("again").onclick = () => {
 };
 
 // ---- Scrolling banner ----
-const words = ["Pay per item", "Fill your bag", "Free delivery", "Delivered to you"];
+const words = [
+  "Pay per item",
+  "Fill your bag",
+  "Free delivery",
+  "Delivered to you",
+];
 $("track").innerHTML = [...words, ...words, ...words, ...words]
   .map((w) => `<span>${w}</span>`)
   .join("");
@@ -91,7 +99,7 @@ try {
         ob.disconnect();
       }
     },
-    { threshold: 0.4 }
+    { threshold: 0.4 },
   ).observe($("steps"));
 } catch (e) {
   $("steps").classList.add("in");
@@ -99,7 +107,9 @@ try {
 
 // ---- Looping ring ----
 function ringLoop() {
-  const rf = $("rf"), rn = $("rn"), rt = $("rt");
+  const rf = $("rf"),
+    rn = $("rn"),
+    rt = $("rt");
   if (reduce) {
     rf.style.strokeDashoffset = 0;
     rn.textContent = fmt(THRESHOLD);
@@ -107,7 +117,8 @@ function ringLoop() {
     return;
   }
   let t0 = null;
-  const D = 3200, H = 1800;
+  const D = 3200,
+    H = 1800;
   function frame(t) {
     if (!t0) t0 = t;
     const k = (t - t0) % (D + H);
@@ -115,7 +126,8 @@ function ringLoop() {
     const e = 1 - Math.pow(1 - p, 2);
     rf.style.strokeDashoffset = 565.5 * (1 - e);
     rn.textContent = fmt(Math.round((THRESHOLD * e) / 100) * 100);
-    rt.textContent = p >= 1 ? "ships now" : "of " + fmt(THRESHOLD) + " threshold";
+    rt.textContent =
+      p >= 1 ? "ships now" : "of " + fmt(THRESHOLD) + " threshold";
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
@@ -128,7 +140,7 @@ try {
         ob.disconnect();
       }
     },
-    { threshold: 0.3 }
+    { threshold: 0.3 },
   ).observe($("ring"));
 } catch (e) {
   ringLoop();
