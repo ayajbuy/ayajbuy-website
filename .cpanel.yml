@@ -1,9 +1,8 @@
-
 ---
 deployment:
   tasks:
     - export DEPLOYPATH=/home/yevclhvn/public_html/
-    - /bin/cp -f index.html privacy-policy.html $DEPLOYPATH
+    - /bin/cp -f index.html privacy-policy.html delete-account.html $DEPLOYPATH
     - /bin/mkdir -p $DEPLOYPATH/css
     - /bin/cp -R css/. $DEPLOYPATH/css/
     - /bin/mkdir -p $DEPLOYPATH/assets
