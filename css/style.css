@@ -873,3 +873,41 @@ footer .brand img {
     justify-items: start;
   }
 }
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+
+.footer-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: var(--prim);
+}
+
+.footer-links .delete-account-link {
+  color: var(--prim);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 768px) {
+  .site-footer {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .footer-links {
+    justify-content: flex-start;
+    width: 100%;
+  }
+}
